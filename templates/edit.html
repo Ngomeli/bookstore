@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Edit Book - Bookstore{% endblock %}
+{% block content %}
+<h2>Edit book #{{ book.id }}</h2>
+<form action="{{ url_for('update_book', book_id=book.id) }}" method="post">
+  <div class="grid">
+    <div>
+      <label>Title</label>
+      <input type="text" name="title" value="{{ book.title }}" required />
+    </div>
+    <div>
+      <label>Author</label>
+      <input type="text" name="author" value="{{ book.author }}" required />
+    </div>
+    <div>
+      <label>Year</label>
+      <input type="number" name="year" value="{{ book.year or '' }}" />
+    </div>
+    <div>
+      <label>ISBN</label>
+      <input type="text" name="isbn" value="{{ book.isbn or '' }}" />
+    </div>
+  </div>
+  <p style="margin-top:.6rem;">
+    <button class="primary" type="submit">Save Changes</button>
+    <a href="{{ url_for('list_books') }}"><button type="button">Cancel</button></a>
+  </p>
+</form>
+{% endblock %} 

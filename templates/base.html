@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Bookstore{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    header { margin-bottom: 1rem; }
+    form { margin: 0; }
+    .flash { padding: .6rem .8rem; border-radius: 6px; margin-bottom: .6rem; }
+    .flash.success { background:#e7f7ec; color:#146c2e; border:1px solid #9cdfb0; }
+    .flash.error   { background:#fde8e8; color:#8a1f1f; border:1px solid #f5b5b5; }
+    table { border-collapse: collapse; width:100%; margin-top: 1rem; }
+    th, td { border:1px solid #ddd; padding:.5rem .6rem; text-align:left; }
+    th { background:#f7f7f7; }
+    .actions { display:flex; gap:.5rem; }
+    input[type="text"], input[type="number"] { padding:.4rem; border:1px solid #ccc; border-radius:4px; width:100%; }
+    button { padding:.4rem .7rem; border:1px solid #777; background:#fff; border-radius:4px; cursor:pointer; }
+    button.danger { border-color:#b33; color:#b33; }
+    button.primary { background:#0b5; color:white; border-color:#0a4; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:.6rem; }
+    .card { border:1px solid #ddd; border-radius:6px; padding:1rem; background:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Bookstore</h1>
+    <nav><a href="{{ url_for('list_books') }}">Home</a></nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html> 
